@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  creationTimestamp: null
+  name: test
+spec:
+  template:
+    metadata:
+      creationTimestamp: null
+    spec:
+      containers:
+      - image: busybox
+        command:
+        - sh
+        - -c
+        - echo $DB 
+        name: test
+        env:
+          - name: TEST
+            value: "123"
+          - name: DB
+            valueFrom:
+              configMapKeyRef:
+                key: db
+                name: demo
+        resources: {}
+      restartPolicy: Never
+status: {}
